@@ -402,7 +402,15 @@ document.addEventListener('touchstart', (e) => {
   const dt = now - lastTapAt;
   const dx = Math.abs(t.clientX - lastTapX);
   const dy = Math.abs(t.clientY - lastTapY);
-  const inPanY = !!e.target?.closest?.('.brief-scroll, .shop-grid, #game, .touch-surface');
+  // The play area (canvas + touch pads) is driven by pointer events, so it never needs the
+  // browser's own touch handling. Block it outright there: iOS still zooms on a double-tap
+  // over touch-action:none surfaces.
+  if (e.target?.closest?.('.game-stage, #game, #touch-controls')) {
+    e.preventDefault();
+    lastTapAt = now;
+    return;
+  }
+  const inPanY = !!e.target?.closest?.('.brief-scroll, .shop-grid');
   if (!inPanY && dt > 0 && dt < 320 && dx < 40 && dy < 40) {
     e.preventDefault(); // blocks Safari double-tap zoom on buttons/chrome
   }

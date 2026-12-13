@@ -47,6 +47,7 @@ textarea,
 }
 
 /* canvas / dual-pad own all gestures */
+.game-stage,
 #game,
 .touch-surface,
 #touch-controls {
